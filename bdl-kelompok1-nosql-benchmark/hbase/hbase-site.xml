@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property><name>hbase.cluster.distributed</name><value>false</value></property>
+  <property><name>hbase.rootdir</name><value>file:///hbase-data/data</value></property>
+  <property><name>hbase.tmp.dir</name><value>/hbase-data/tmp</value></property>
+  <property><name>hbase.zookeeper.property.dataDir</name><value>/hbase-data/zookeeper</value></property>
+  <!-- Wajib untuk rootdir di filesystem lokal (bukan HDFS) -->
+  <property><name>hbase.unsafe.stream.capability.enforce</name><value>false</value></property>
+  <property><name>hbase.master.info.bindAddress</name><value>0.0.0.0</value></property>
+</configuration>

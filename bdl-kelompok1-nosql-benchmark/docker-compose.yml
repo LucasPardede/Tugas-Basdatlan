@@ -1,0 +1,74 @@
+# =============================================================================
+# BDL Kelompok 1 - Benchmark Apache Cassandra vs Apache HBase
+# Aturan emas keadilan: JALANKAN SATU DATABASE DALAM SATU WAKTU, dengan batas
+# CPU/RAM/heap yang IDENTIK. Semua nilai diatur lewat file .env (lihat .env.example)
+# =============================================================================
+name: bdl-kelompok1
+
+services:
+  cassandra:
+    image: cassandra:4.1
+    container_name: bdl_cassandra
+    profiles: ["cassandra"]
+    cpus: ${DB_CPUS:-2}
+    mem_limit: ${DB_MEM:-4g}
+    environment:
+      CASSANDRA_CLUSTER_NAME: bdl-cluster
+      MAX_HEAP_SIZE: ${DB_HEAP:-2G}
+      HEAP_NEWSIZE: ${DB_HEAP_NEW:-400M}
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 20s
+      retries: 30
+      start_period: 60s
+
+  hbase:
+    build:
+      context: ./hbase
+      args:
+        HBASE_VERSION: ${HBASE_VERSION:-2.5.10}
+    image: bdl-hbase:${HBASE_VERSION:-2.5.10}
+    container_name: bdl_hbase
+    profiles: ["hbase"]
+    cpus: ${DB_CPUS:-2}
+    mem_limit: ${DB_MEM:-4g}
+    environment:
+      HBASE_HEAPSIZE: ${DB_HEAP:-2G}
+    ports:
+      - "9090:9090"     # Thrift server (dipakai happybase)
+      - "16010:16010"   # HBase Master Web UI (untuk screenshot)
+    volumes:
+      - hbase_data:/hbase-data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:16010/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+  # Kontainer klien (menjalankan skrip Python benchmark & analisis).
+  # Dibatasi juga agar hasil stabil dan tidak berebut CPU dengan database.
+  bench:
+    build:
+      context: .
+      dockerfile: docker/bench.Dockerfile
+    image: bdl-bench:latest
+    profiles: ["tools"]
+    cpus: ${BENCH_CPUS:-2}
+    mem_limit: ${BENCH_MEM:-2g}
+    working_dir: /app
+    environment:
+      CASSANDRA_HOST: bdl_cassandra
+      HBASE_HOST: bdl_hbase
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+
+volumes:
+  cassandra_data:
+  hbase_data:

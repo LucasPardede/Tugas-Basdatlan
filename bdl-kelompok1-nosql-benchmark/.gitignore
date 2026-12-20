@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# Dataset 100k terlalu besar untuk git; dibangkitkan ulang secara deterministik (seed tetap)
+dataset/data/*.csv
+dataset/data/*.jsonl
+# File sementara Word
+~$*.docx
