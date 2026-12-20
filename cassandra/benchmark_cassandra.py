@@ -45,7 +45,8 @@ def wait_index_built(session, name, timeout=900):
 
 def main():
     p = build_parser("Cassandra", os.environ.get("CASSANDRA_HOST", "localhost"))
-    p.add_argument("--concurrency", type=int, default=64, help="Konkurensi bulk load (async)")
+    # Diturunkan dari 64 ke 16 untuk menghindari WriteTimeout (code=1100) pada single-node Docker.
+    p.add_argument("--concurrency", type=int, default=16, help="Konkurensi bulk load (async)")
     p.add_argument("--query-mode", choices=["client", "native"], default="client",
                    help="client: ambil kolom score lalu hitung di klien (setara HBase); native: COUNT/AVG di server")
     args = p.parse_args()
