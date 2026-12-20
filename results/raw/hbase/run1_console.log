@@ -1,0 +1,30 @@
+ Container bdl-kelompok1-bench-run-9d52d06fc50d Creating 
+ Container bdl-kelompok1-bench-run-9d52d06fc50d Created 
+
+========================================================================
+HBASE  run=1  dataset=dataset/data/ai_corpus_100k.csv
+========================================================================
+[INFO] 100000 record dimuat; seed=43
+
+========================================================================
+OPERASI 1: INSERT / BULK LOAD
+========================================================================
+[insert_bulk       ] ops=100000  total=31.402s  throughput=3184.5 ops/s
+
+========================================================================
+OPERASI 2: READ BY KEY
+========================================================================
+[read_by_key       ] ops=10000   total=31.786s  throughput=314.6 ops/s  mean=3.130ms p95=5.148ms p99=11.512ms
+
+========================================================================
+OPERASI 3: QUERY FILTER + AGREGASI (category = ?)  [scan + SingleColumnValueFilter]
+========================================================================
+[check] kategori 'akademik' -> baris=9948, rata2 score=0.5011
+[query_filter_agg  ] ops=50      total=35.830s  throughput=1.4 ops/s  mean=716.593ms p95=1880.872ms p99=3229.407ms
+
+========================================================================
+OPERASI 4: UPDATE
+========================================================================
+[update            ] ops=10000   total=31.748s  throughput=315.0 ops/s  mean=3.170ms p95=4.916ms p99=9.436ms
+
+[SAVED] results/raw/hbase/run1.json  dan  run1_latencies.csv

@@ -1,0 +1,22 @@
+Waktu pencatatan : 2026-12-20T16:48:28
+Host OS/Python   : Windows-11-10.0.26300-SP0 / Python 3.13.13
+--- docker version / compose ---
+Client 29.10.2 | Server 29.10.2
+Docker Compose version v5.8.1
+--- sumber daya yang terlihat oleh Docker (NCPU, MemTotal bytes) ---
+NCPU=8 MemTotal=3722670080 OS=Docker Desktop
+--- batas kontainer database (NanoCpus 1e9 = 1 CPU, Memory bytes) ---
+Image=bdl-hbase:2.5.10 NanoCpus=2000000000 Memory=4294967296
+--- versi database ---
+HBase 2.5.10
+Source code repository git://buildbox.localdomain/home/apurtell/tmp/RM/hbase revision=a3af60980c61fb4be31e0dcd89880f304d01098a
+Compiled by apurtell on Thu Jul 18 22:45:17 PDT 2024
+--- env DB_* (dari .env) ---
+HBASE_HEAPSIZE=2G
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/hbase/bin
+JAVA_HOME=/opt/java/openjdk
+LANG=en_US.UTF-8
+LANGUAGE=en_US:en
+LC_ALL=en_US.UTF-8
+JAVA_VERSION=jdk-11.0.33.1+1
+HBASE_HOME=/opt/hbase
