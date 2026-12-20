@@ -1,0 +1,56 @@
+{
+  "db": "hbase",
+  "run_id": 2,
+  "timestamp_utc": "2026-12-20T10:08:08.838590+00:00",
+  "python": "3.11.18",
+  "config": {
+    "batch_size_bulk": 1000,
+    "records": 100000,
+    "read_ops": 10000,
+    "update_ops": 10000,
+    "query_ops": 50,
+    "warmup_ops": 500,
+    "seed": 44,
+    "client": "happybase/thrift1"
+  },
+  "operations": {
+    "insert_bulk": {
+      "ops": 100000,
+      "total_s": 5.046395479000239,
+      "throughput_ops_s": 19816.124284379588
+    },
+    "read_by_key": {
+      "ops": 10000,
+      "total_s": 6.769770140000219,
+      "throughput_ops_s": 1477.1550278957739,
+      "latency_mean_ms": 0.6759497513990936,
+      "latency_p95_ms": 1.2075479000486664,
+      "latency_p99_ms": 1.8441600295045655,
+      "latency_min_ms": 0.19568999960029032,
+      "latency_max_ms": 40.44437299944548
+    },
+    "query_filter_agg": {
+      "ops": 50,
+      "total_s": 10.96431427600055,
+      "throughput_ops_s": 4.560248706975087,
+      "latency_mean_ms": 219.28535232000286,
+      "latency_p95_ms": 314.02861249989655,
+      "latency_p99_ms": 362.3636316000374,
+      "latency_min_ms": 184.0578409992304,
+      "latency_max_ms": 370.77985199994146
+    },
+    "update": {
+      "ops": 10000,
+      "total_s": 5.508312331000525,
+      "throughput_ops_s": 1815.4380868565615,
+      "latency_mean_ms": 0.5501525380981548,
+      "latency_p95_ms": 0.9851191999132423,
+      "latency_p99_ms": 1.4274003697755693,
+      "latency_min_ms": 0.2959200000987039,
+      "latency_max_ms": 18.609077999826695
+    }
+  },
+  "extra": {
+    "create_index_s": 0.0
+  }
+}
