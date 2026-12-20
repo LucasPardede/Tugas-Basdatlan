@@ -1,0 +1,57 @@
+{
+  "db": "cassandra",
+  "run_id": 2,
+  "timestamp_utc": "2026-12-20T10:58:56.051523+00:00",
+  "python": "3.11.18",
+  "config": {
+    "concurrency_bulk": 64,
+    "query_mode": "client",
+    "consistency": "ONE",
+    "records": 100000,
+    "read_ops": 10000,
+    "update_ops": 10000,
+    "query_ops": 50,
+    "warmup_ops": 500,
+    "seed": 44
+  },
+  "operations": {
+    "insert_bulk": {
+      "ops": 100000,
+      "total_s": 18.21792709699912,
+      "throughput_ops_s": 5489.098703028191
+    },
+    "read_by_key": {
+      "ops": 10000,
+      "total_s": 7.7101402709995455,
+      "throughput_ops_s": 1296.993264521191,
+      "latency_mean_ms": 0.7697759794076774,
+      "latency_p95_ms": 1.2616882008842365,
+      "latency_p99_ms": 1.6986159895895983,
+      "latency_min_ms": 0.37230199995974544,
+      "latency_max_ms": 24.635966999994707
+    },
+    "query_filter_agg": {
+      "ops": 50,
+      "total_s": 10.203324637999685,
+      "throughput_ops_s": 4.9003635358016275,
+      "latency_mean_ms": 204.06496166011493,
+      "latency_p95_ms": 255.2791289997003,
+      "latency_p99_ms": 871.5479839099112,
+      "latency_min_ms": 146.38885400017898,
+      "latency_max_ms": 1423.8111279992154
+    },
+    "update": {
+      "ops": 10000,
+      "total_s": 4.351949582000088,
+      "throughput_ops_s": 2297.8207379425007,
+      "latency_mean_ms": 0.43447962929967615,
+      "latency_p95_ms": 0.6806105508076139,
+      "latency_p99_ms": 1.048262760668878,
+      "latency_min_ms": 0.2417699997749878,
+      "latency_max_ms": 7.238600999698974
+    }
+  },
+  "extra": {
+    "create_index_s": 4.751116858000387
+  }
+}
