@@ -21,7 +21,7 @@ mengambil screenshot, dan menempelkannya** ke templat.
 ├── dataset/generate_dataset.py # pembangkit dataset 100.000 record (deterministik)
 ├── lib/benchmark_common.py     # beban kerja & pengukuran identik utk kedua DB
 ├── scripts/run_experiment.py   # orkestrator: jalankan 3x, rekam RAM/CPU, ukur disk
-├── analysis/                   # aggregate_results.py (rata-rata±SD) & make_charts.py (300 DPI)
+├── analysis/                   # aggregate_results.py (rata-rata±SD), median_latency.py, & make_charts.py (300 DPI)
 ├── results/{raw,processed,figures}/   # keluaran eksperimen (di-commit sebagai bukti)
 ├── screenshots/{cassandra,hbase,shared}/  # TEMPEL screenshot di sini (nama file lihat docs/06)
 ├── report/                     # Templat Laporan (.docx), bahan dimensi 1-7, referensi awal (.bib)
@@ -43,11 +43,22 @@ python scripts/run_experiment.py --db cassandra --runs 3     # Windows: py scrip
 python scripts/run_experiment.py --db hbase --runs 3
 
 docker compose run --rm bench python analysis/aggregate_results.py     # tabel rata-rata ± SD
+python analysis/median_latency.py                                      # cek median & max query_filter_agg
 docker compose run --rm bench python analysis/make_charts.py --lang id # grafik laporan
 docker compose run --rm bench python analysis/make_charts.py --lang en # grafik paper
 ```
 
 Hasilnya: `results/raw/` (data mentah + log konsol), `results/processed/` (tabel), `results/figures/` (grafik).
+
+### Cek Median Latensi Query
+
+Untuk memverifikasi median dan nilai maksimum (deteksi *outlier*) operasi `query_filter_agg` per run serta gabungannya dari berkas `results/raw/*/run*_latencies.csv`:
+
+```bash
+python analysis/median_latency.py
+```
+
+*(Pada Windows PowerShell, jika `python` belum ada di PATH, jalankan dengan `py analysis\median_latency.py` atau path lengkap ke `python.exe`.)*
 
 ## 3. Aturan keadilan benchmark (jangan dilanggar — ini inti penilaian 25%)
 
@@ -64,7 +75,7 @@ Hasilnya: `results/raw/` (data mentah + log konsol), `results/processed/` (tabel
 | Anggota | Branch | Berkas utama | Panduan |
 |---|---|---|---|
 | Lucas | `lucas/cassandra` | `cassandra/`, `screenshots/cassandra/`, `report/` | `docs/02_PANDUAN_CASSANDRA_LUCAS.md` |
-| Angga | `angga/hbase` | `hbase/`, `scripts/`, `analysis/aggregate_results.py`, README | `docs/03_PANDUAN_HBASE_ANGGA.md`, `docs/05_...` |
+| Angga | `angga/hbase` | `hbase/`, `scripts/`, `analysis/aggregate_results.py`, `analysis/median_latency.py`, README | `docs/03_PANDUAN_HBASE_ANGGA.md`, `docs/05_...` |
 | Josef | `josef/dataset-viz` | `dataset/`, `analysis/make_charts.py`, `paper/`, `.bib` | `docs/04_PANDUAN_DATASET_GRAFIK_PAPER_JOSEF.md` |
 
 ## 5. Integritas akademik
