@@ -1,7 +1,7 @@
 {
   "db": "cassandra",
   "run_id": 2,
-  "timestamp_utc": "2026-12-20T10:58:56.051523+00:00",
+  "timestamp_utc": "2026-12-20T08:12:39.832811+00:00",
   "python": "3.11.18",
   "config": {
     "concurrency_bulk": 64,
@@ -17,41 +17,41 @@
   "operations": {
     "insert_bulk": {
       "ops": 100000,
-      "total_s": 18.21792709699912,
-      "throughput_ops_s": 5489.098703028191
+      "total_s": 189.143121608,
+      "throughput_ops_s": 528.7001671001839
     },
     "read_by_key": {
       "ops": 10000,
-      "total_s": 7.7101402709995455,
-      "throughput_ops_s": 1296.993264521191,
-      "latency_mean_ms": 0.7697759794076774,
-      "latency_p95_ms": 1.2616882008842365,
-      "latency_p99_ms": 1.6986159895895983,
-      "latency_min_ms": 0.37230199995974544,
-      "latency_max_ms": 24.635966999994707
+      "total_s": 37.57799083400005,
+      "throughput_ops_s": 266.1132162220908,
+      "latency_mean_ms": 3.476863991699338,
+      "latency_p95_ms": 5.990318650003694,
+      "latency_p99_ms": 11.074482000176436,
+      "latency_min_ms": 1.6977289999431378,
+      "latency_max_ms": 122.13787699988643
     },
     "query_filter_agg": {
       "ops": 50,
-      "total_s": 10.203324637999685,
-      "throughput_ops_s": 4.9003635358016275,
-      "latency_mean_ms": 204.06496166011493,
-      "latency_p95_ms": 255.2791289997003,
-      "latency_p99_ms": 871.5479839099112,
-      "latency_min_ms": 146.38885400017898,
-      "latency_max_ms": 1423.8111279992154
+      "total_s": 126.559995329,
+      "throughput_ops_s": 0.3950695468186619,
+      "latency_mean_ms": 2531.177394020033,
+      "latency_p95_ms": 1808.840695099911,
+      "latency_p99_ms": 52819.41610768999,
+      "latency_min_ms": 198.71470699990823,
+      "latency_max_ms": 101503.10930800014
     },
     "update": {
       "ops": 10000,
-      "total_s": 4.351949582000088,
-      "throughput_ops_s": 2297.8207379425007,
-      "latency_mean_ms": 0.43447962929967615,
-      "latency_p95_ms": 0.6806105508076139,
-      "latency_p99_ms": 1.048262760668878,
-      "latency_min_ms": 0.2417699997749878,
-      "latency_max_ms": 7.238600999698974
+      "total_s": 66.77314955999964,
+      "throughput_ops_s": 149.7607955577175,
+      "latency_mean_ms": 6.652540870299254,
+      "latency_p95_ms": 16.634071399880657,
+      "latency_p99_ms": 50.50455352996779,
+      "latency_min_ms": 2.066273000309593,
+      "latency_max_ms": 1335.8241050000288
     }
   },
   "extra": {
-    "create_index_s": 4.751116858000387
+    "create_index_s": 19.872069211000053
   }
 }

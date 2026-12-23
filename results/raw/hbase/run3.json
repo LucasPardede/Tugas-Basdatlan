@@ -1,7 +1,7 @@
 {
   "db": "hbase",
   "run_id": 3,
-  "timestamp_utc": "2026-12-20T10:10:21.115249+00:00",
+  "timestamp_utc": "2026-12-20T09:58:01.823669+00:00",
   "python": "3.11.18",
   "config": {
     "batch_size_bulk": 1000,
@@ -16,38 +16,38 @@
   "operations": {
     "insert_bulk": {
       "ops": 100000,
-      "total_s": 4.902510836000147,
-      "throughput_ops_s": 20397.711161733576
+      "total_s": 22.029353564999838,
+      "throughput_ops_s": 4539.397840474069
     },
     "read_by_key": {
       "ops": 10000,
-      "total_s": 6.355665570000383,
-      "throughput_ops_s": 1573.3993379389528,
-      "latency_mean_ms": 0.6346184395957607,
-      "latency_p95_ms": 1.0999357999025958,
-      "latency_p99_ms": 1.6874502899463555,
-      "latency_min_ms": 0.21769499926449498,
-      "latency_max_ms": 40.04164300022239
+      "total_s": 30.10951127699991,
+      "throughput_ops_s": 332.1209669596601,
+      "latency_mean_ms": 2.9594718769991233,
+      "latency_p95_ms": 5.038994249753158,
+      "latency_p99_ms": 10.809190699474149,
+      "latency_min_ms": 1.0699470003601164,
+      "latency_max_ms": 112.97134199958236
     },
     "query_filter_agg": {
       "ops": 50,
-      "total_s": 10.974135108000155,
-      "throughput_ops_s": 4.556167707790471,
-      "latency_mean_ms": 219.48168540000552,
-      "latency_p95_ms": 295.49901339983074,
-      "latency_p99_ms": 409.2276369302633,
-      "latency_min_ms": 185.0866960003259,
-      "latency_max_ms": 464.9177259998396
+      "total_s": 24.942601749999085,
+      "throughput_ops_s": 2.004602426849951,
+      "latency_mean_ms": 498.8500332399781,
+      "latency_p95_ms": 958.8541064503256,
+      "latency_p99_ms": 1094.9629201801142,
+      "latency_min_ms": 345.79758099971514,
+      "latency_max_ms": 1153.0037720003747
     },
     "update": {
       "ops": 10000,
-      "total_s": 5.275092920999668,
-      "throughput_ops_s": 1895.7012037059865,
-      "latency_mean_ms": 0.5269441948945314,
-      "latency_p95_ms": 0.834205250066588,
-      "latency_p99_ms": 1.2014504799572026,
-      "latency_min_ms": 0.2973430000565713,
-      "latency_max_ms": 24.747487000240653
+      "total_s": 30.537612088999595,
+      "throughput_ops_s": 327.4650280727827,
+      "latency_mean_ms": 3.048800848594874,
+      "latency_p95_ms": 4.5394808003038625,
+      "latency_p99_ms": 8.28059644112728,
+      "latency_min_ms": 1.4064539991522906,
+      "latency_max_ms": 43.23415699946054
     }
   },
   "extra": {

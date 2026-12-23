@@ -1,10 +1,10 @@
-Waktu pencatatan : 2026-12-20T17:05:13
-Host OS/Python   : Windows-11-10.0.26300-SP0 / Python 3.13.12
+Waktu pencatatan : 2026-12-20T16:48:28
+Host OS/Python   : Windows-11-10.0.26300-SP0 / Python 3.13.13
 --- docker version / compose ---
 Client 29.10.2 | Server 29.10.2
 Docker Compose version v5.8.1
 --- sumber daya yang terlihat oleh Docker (NCPU, MemTotal bytes) ---
-NCPU=12 MemTotal=8185991168 OS=Docker Desktop
+NCPU=8 MemTotal=3722670080 OS=Docker Desktop
 --- batas kontainer database (NanoCpus 1e9 = 1 CPU, Memory bytes) ---
 Image=bdl-hbase:2.5.10 NanoCpus=2000000000 Memory=4294967296
 --- versi database ---

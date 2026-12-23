@@ -1,5 +1,5 @@
- Container bdl-kelompok1-bench-run-c9524ed41afb Creating 
- Container bdl-kelompok1-bench-run-c9524ed41afb Created 
+ Container bdl-kelompok1-bench-run-4da2d117f389 Creating 
+ Container bdl-kelompok1-bench-run-4da2d117f389 Created 
 
 ========================================================================
 CASSANDRA  run=3  dataset=dataset/data/ai_corpus_100k.csv  query_mode=client
@@ -11,27 +11,27 @@ CASSANDRA  run=3  dataset=dataset/data/ai_corpus_100k.csv  query_mode=client
 ========================================================================
 OPERASI 1: INSERT / BULK LOAD
 ========================================================================
-[insert_bulk       ] ops=100000  total=17.704s  throughput=5648.5 ops/s
+[insert_bulk       ] ops=100000  total=148.875s  throughput=671.7 ops/s
 
 ========================================================================
 PEMBUATAN INDEKS SEKUNDER (category)
 ========================================================================
-[index] create_index_s = 5.868
+[index] create_index_s = 19.309
 
 ========================================================================
 OPERASI 2: READ BY KEY
 ========================================================================
-[read_by_key       ] ops=10000   total=6.726s  throughput=1486.8 ops/s  mean=0.671ms p95=1.048ms p99=1.412ms
+[read_by_key       ] ops=10000   total=31.911s  throughput=313.4 ops/s  mean=2.945ms p95=4.740ms p99=8.699ms
 
 ========================================================================
 OPERASI 3: QUERY FILTER + AGREGASI (category = ?)
 ========================================================================
 [check] kategori 'akademik' -> baris=9948, rata2 score=0.5011
-[query_filter_agg  ] ops=50      total=10.439s  throughput=4.8 ops/s  mean=208.776ms p95=234.085ms p99=1129.963ms
+[query_filter_agg  ] ops=50      total=129.841s  throughput=0.4 ops/s  mean=2596.797ms p95=1633.410ms p99=55325.614ms
 
 ========================================================================
 OPERASI 4: UPDATE
 ========================================================================
-[update            ] ops=10000   total=4.175s  throughput=2395.3 ops/s  mean=0.417ms p95=0.619ms p99=0.833ms
+[update            ] ops=10000   total=21.474s  throughput=465.7 ops/s  mean=2.142ms p95=3.228ms p99=6.406ms
 
 [SAVED] results/raw/cassandra/run3.json  dan  run3_latencies.csv

@@ -1,5 +1,5 @@
- Container bdl-kelompok1-bench-run-fe05faaf5b01 Creating 
- Container bdl-kelompok1-bench-run-fe05faaf5b01 Created 
+ Container bdl-kelompok1-bench-run-b1f6361beccb Creating 
+ Container bdl-kelompok1-bench-run-b1f6361beccb Created 
 
 ========================================================================
 HBASE  run=3  dataset=dataset/data/ai_corpus_100k.csv
@@ -9,22 +9,22 @@ HBASE  run=3  dataset=dataset/data/ai_corpus_100k.csv
 ========================================================================
 OPERASI 1: INSERT / BULK LOAD
 ========================================================================
-[insert_bulk       ] ops=100000  total=4.903s  throughput=20397.7 ops/s
+[insert_bulk       ] ops=100000  total=22.029s  throughput=4539.4 ops/s
 
 ========================================================================
 OPERASI 2: READ BY KEY
 ========================================================================
-[read_by_key       ] ops=10000   total=6.356s  throughput=1573.4 ops/s  mean=0.635ms p95=1.100ms p99=1.687ms
+[read_by_key       ] ops=10000   total=30.110s  throughput=332.1 ops/s  mean=2.959ms p95=5.039ms p99=10.809ms
 
 ========================================================================
 OPERASI 3: QUERY FILTER + AGREGASI (category = ?)  [scan + SingleColumnValueFilter]
 ========================================================================
 [check] kategori 'akademik' -> baris=9948, rata2 score=0.5011
-[query_filter_agg  ] ops=50      total=10.974s  throughput=4.6 ops/s  mean=219.482ms p95=295.499ms p99=409.228ms
+[query_filter_agg  ] ops=50      total=24.943s  throughput=2.0 ops/s  mean=498.850ms p95=958.854ms p99=1094.963ms
 
 ========================================================================
 OPERASI 4: UPDATE
 ========================================================================
-[update            ] ops=10000   total=5.275s  throughput=1895.7 ops/s  mean=0.527ms p95=0.834ms p99=1.201ms
+[update            ] ops=10000   total=30.538s  throughput=327.5 ops/s  mean=3.049ms p95=4.539ms p99=8.281ms
 
 [SAVED] results/raw/hbase/run3.json  dan  run3_latencies.csv
