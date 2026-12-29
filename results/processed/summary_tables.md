@@ -38,7 +38,7 @@
 | Metrik                                     | Cassandra      | HBase          |
 |:-------------------------------------------|:---------------|:---------------|
 | Waktu insert massal 100.000 record (detik) | 184.23 ± 33.17 | 23.42 ± 7.39   |
-| Waktu pembuatan indeks sekunder (detik)    | 21.82 ± 3.88   | 0.00 ± 0.00    |
+| Waktu pembuatan indeks sekunder (detik)    | 21.82 ± 3.88   |      N/A       |
 | Ukuran penyimpanan setelah flush (MB)      | 47.3 ± 0.0     | 94.8 ± 0.0     |
 | Ukuran penyimpanan setelah compaction (MB) | -              | -              |
 | Memori puncak kontainer (MiB)              | 2514.6 ± 45.7  | 1340.4 ± 172.9 |
